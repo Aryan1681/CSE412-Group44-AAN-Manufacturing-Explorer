@@ -1,0 +1,9 @@
+CSE 412 - Group 44 AAN - Phase 3 work split
+
+Aryan - set up and run the FastAPI app on the Mac, connect it to cse412_phase2, run backend/database tests, export the database dump, organize the repo and collect the final deliverables.
+
+Aljon - test each page in the browser, note broken or confusing parts, improve the UI as needed, capture actual application screenshots, and finish the user manual.
+
+Nigel - verify the machine analysis and transducer results, test the Ask the Database examples, record a five-minute screen demo of the working app, upload the video to YouTube, and share the link.
+
+Everyone - review the report, confirm individual contribution statements are accurate, and check the final ZIP/repository before submitting. Replace all draft placeholders with verified details.
