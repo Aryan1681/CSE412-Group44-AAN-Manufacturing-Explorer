@@ -2,6 +2,9 @@
 
 Group 44: Aryan Raval, Aljon Malabanan, Nigel Tang
 
+- **GitHub Repository:** https://github.com/Aryan1681/CSE412-Group44-AAN-Manufacturing-Explorer
+- **YouTube Demo:** https://youtu.be/ogvVNQ3d7rc
+
 A small full-stack web application built on the PostgreSQL database from our Phase 2 report. It helps explore semiconductor manufacturing model configuration and sample simulation event histories.
 
 ## Enhanced visual dashboard (Phase 3 update)
