@@ -9,7 +9,7 @@ A small full-stack web application built on the PostgreSQL database from our Pha
 
 ## Enhanced visual dashboard (Phase 3 update)
 
-The redesigned overview shows the six-step model route, a run-level phase distribution, and clear source labels. Activity analysis now has interactive phase-comparison bars and per-machine event timelines. The metrics page includes separate interactive trend views for throughput and turnaround, and Database schema shows verified foreign-key relationships. See `docs/ENHANCED_APP_GUIDE.md` for feature details and checks.
+The redesigned overview shows the six-step model route, a run-level phase distribution, and clear source labels. Activity analysis now has interactive phase-comparison bars and per-machine event timelines. The metrics page includes separate interactive trend views for throughput and turnaround, and Database schema shows verified foreign-key relationships.
 
 The flow is **illustrative rather than measured throughput**, and all current run histories remain synthetic. The application has to be checked against your Mac PostgreSQL before it is ready for final submission.
 
@@ -60,7 +60,7 @@ Do **not** re-run `db/01_schema.sql` on the working database: it drops `aan_phas
 4. Open Transducer metrics → view sample part metrics (clearly labeled synthetic).
 5. Open Ask the database → ask `Show e1 processing time` and `Which machines were down longest?`.
 6. Open Database schema → select `machine_state_log` and explain the foreign keys.
-7. Show `docs/` and a terminal/database dump for code delivery.
+7. Show the Final Report, User Manual, and a terminal/database dump for code delivery.
 
 ## Optional LLM-assisted routing
 
@@ -124,6 +124,7 @@ db/02_seed_data.sql          Original Phase 2 data loader
 db/03_demo_queries.sql       Original Phase 2 SQL demonstrations
 scripts/create_database_dump.sh  Back up real database
 scripts/verify_database.sh  Check source database
-docs/                        Report, user manual and video script templates
+CSE412_Group44_AAN_Phase3_Final_Report.pdf / .docx   Final Phase 3 report
+CSE412_Group44_AAN_Phase3_User_Manual.pdf / .docx    User manual with screenshots
 tests/                       Offline question-routing and analytics tests
 ```
