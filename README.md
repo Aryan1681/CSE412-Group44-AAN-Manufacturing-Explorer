@@ -122,5 +122,5 @@ db/03_demo_queries.sql       Original Phase 2 SQL demonstrations
 scripts/create_database_dump.sh  Back up real database
 scripts/verify_database.sh  Check source database
 docs/                        Report, user manual and video script templates
-tests/                       Offline question-routing tests
+tests/                       Offline question-routing and analytics tests
 ```

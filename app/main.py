@@ -178,7 +178,15 @@ def local_plan(question: str):
     q = question.lower()
     machine = re.search(r'\b(?:a[12]|b[12]|c[12]|d[12]|e[12]|f1|g1)\b', q)
     transducer = re.search(r'\btr(?:d|i|l)[12]\b', q)
-    part = re.search(r'\b(?:coo[1-6]|[a-g])\b',q)
+    part = (
+        re.search(r'\bcoo[1-6]\b', q)
+        or re.search(r'(?<=\bpart\s)[a-g]\b', q)
+        or re.search(r'(?<=\bpart\stype\s)[a-g]\b', q)
+        or re.search(r'(?<=\btype\s)[a-g]\b', q)
+        or re.search(r'(?<!^)\bA\b(?!\s+(?:machine|segment|transducer|run|metric|question|throughput|turnaround|table|schema|list|query|component)\b)', question)
+        or re.search(r'\b[B-G]\b', question)
+        or re.search(r'\b[b-g]\b', q)
+    )
     if any(w in q for w in ('throughput','turnaround','transducer','metric')):
         return 'transducer_metrics',machine,transducer,part
     if any(w in q for w in ('schema','columns','tables','relationships')):
@@ -243,13 +251,26 @@ def ask(payload: Question):
         metric={'bottlenecks':'busy_minutes','idle_time':'idle_minutes','down_time':'down_minutes'}[intent]
         ranking=sorted(data['machines'],key=lambda d:float(d[metric]),reverse=True)
         best=ranking[0] if ranking else None
-        answer = f"Highest {metric.replace('_',' ')}: {best['machine_id']} ({best[metric]} min)." if best else 'No state logs are available for this run.'
+        if best:
+            ties=sum(1 for d in ranking if float(d[metric])==float(best[metric]))
+            tie_note=f'; tied across {ties} machines' if ties>1 else ''
+            answer=f"Highest {metric.replace('_',' ')}: {best['machine_id']} ({best[metric]} min{tie_note})."
+        else:
+            answer='No state logs are available for this run.'
         answer += ' These are '+data['run']['data_origin']+' records; high utilization alone does not prove a bottleneck.'
-        return {'intent':intent,'routing':provenance,'answer':answer,'data':ranking[:8],'origin':data['run']['data_origin']}
+        return {'intent':intent,'routing':provenance,'answer':answer,'data':ranking[:12],'origin':data['run']['data_origin']}
     if intent=='transducer_metrics':
         tid=transducer.group(0) if transducer else ''
-        pid=part.group(0).upper() if part else ''
+        raw_part=part.group(0) if part else ''
+        pid=('Coo'+raw_part[3:]) if raw_part.lower().startswith('coo') else raw_part.upper()
+        q_lower=payload.question.lower()
+        asks_thru='throughput' in q_lower
+        asks_ta='turnaround' in q_lower
         data=metrics(payload.run_id,tid,pid)
+        if asks_thru and not asks_ta:
+            data=[d for d in data if d.get('metric_type')=='Throughput']
+        elif asks_ta and not asks_thru:
+            data=[d for d in data if d.get('metric_type')=='Turnaround']
         return {'intent':intent,'routing':provenance,'answer':f'Found {len(data)} metric records for the selected run. Values from synthetic runs are examples, not measured outcomes.','data':data[:20]}
     if intent=='schema':
         data=schema()
