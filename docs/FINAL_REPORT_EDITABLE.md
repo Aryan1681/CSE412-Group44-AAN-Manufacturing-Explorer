@@ -24,7 +24,7 @@ The activity query uses `LEAD()` to determine phase durations from consecutive s
 **Real local verification:** Verified the live FastAPI server against PostgreSQL (`cse412_phase2`, `aan_phase2` restored from `db/dumps/cse412_group44_aan_phase3.dump`), confirming `12` machines, `6` segments, `6` transducers, `1` synthetic 600-minute run, and `11` foreign keys. Verified `db/03_demo_queries.sql` and `/api/analytics/verify?run_id=1` (`320.0` busy min / `53.3%`, `250.0` idle min, `30.0` down min per machine; `all_valid = True` across all 12 machines). Verified transducer endpoints/filters (`48` total observations; `trl1` = `8` records: `4` Throughput = `2.7`, `4` Turnaround = `228`) and 8 live `/api/ask` prompts (`query_log` persistence verified). Fixed Q&A edge cases (English article `"a"` false match, `Coo1`–`Coo6` case normalization, metric-type filtering, and 12-machine tie reporting) plus Turnaround sparkline gradient isolation and Run dropdown auto-refresh. Ran `python -m unittest discover -s tests -v` (**10/10 passing**) and `python -m compileall -q app`.
 
 ## 5. Video demonstration
-**YouTube demo (approximately five minutes):** [PASTE actual YouTube link here]
+**YouTube demo (approximately five minutes):** https://youtu.be/ogvVNQ3d7rc
 
 The video demonstrates database connection, the machine explorer, machine activity calculations and charts, transducer metrics, sample question-answering, and the relational schema.
 
@@ -40,7 +40,7 @@ Other files include `README.md`, `requirements.txt`, backend/frontend source cod
 
 **Aljon Malabanan:** Tested the frontend pages in the browser, fixed the `Segments` navigation mapping in `app/static/main.js`, captured live application screenshots for the user manual (`docs/CSE412_Group44_AAN_Phase3_User_Manual_DRAFT.docx`), and recorded Part 2 of the demonstration covering Activity Analysis and Transducer Metrics.
 
-**Nigel Tang:** Restored and verified the Phase 3 dump in PostgreSQL, validated `LEAD()` activity calculations (`320` busy / `250` idle / `30` down min across 12 machines) against `db/03_demo_queries.sql`, tested transducer filters and `/api/ask` question-answering prompts, fixed Q&A routing/filtering/tie-reporting bugs in `app/main.py` and Turnaround chart/filter issues in `app/static/enhance.js`, expanded `tests/test_questions.py` to 10 passing unit tests, updated report verification notes, and prepared Part 3 of the demo recording.
+**Nigel Tang:** Restored and verified the Phase 3 dump in PostgreSQL, validated `LEAD()` activity calculations (`320` busy / `250` idle / `30` down min across 12 machines) against `db/03_demo_queries.sql`, tested transducer filters and `/api/ask` question-answering prompts, fixed Q&A routing/filtering/tie-reporting bugs in `app/main.py` and Turnaround chart/filter issues in `app/static/enhance.js`, expanded `tests/test_questions.py` to 10 passing unit tests, updated report verification notes, recorded Part 3, stitched the full team demonstration video, and uploaded it to YouTube.
 
 We coordinated the integration via GitHub, tested our respective modules, and divided the final walkthrough video into three parts covering the full application.
 
